@@ -1,0 +1,25 @@
+"use client"
+
+import { useRouter, usePathname, useSearchParams } from "next/navigation"
+
+export function SortSelect({ defaultValue }: { defaultValue: string }) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
+  return (
+    <select
+      defaultValue={defaultValue}
+      onChange={(e) => {
+        const params = new URLSearchParams(searchParams.toString())
+        params.set("sort", e.target.value)
+        router.push(`${pathname}?${params.toString()}`)
+      }}
+      className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+    >
+      <option value="featured">Featured</option>
+      <option value="price_asc">Price: low to high</option>
+      <option value="price_desc">Price: high to low</option>
+    </select>
+  )
+}

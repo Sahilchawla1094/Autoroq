@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Autoroq brand theme — a single, deliberately dark, premium theme.
+     Warm near-black charcoal base + one brass/copper accent, used sparingly. */
+  --radius: 0.5rem;
+
+  --background: #0e0e0d;
+  --foreground: #f3f1ea;
+
+  --card: #171715;
+  --card-foreground: #f3f1ea;
+
+  --popover: #171715;
+  --popover-foreground: #f3f1ea;
+
+  /* Brand accent — the one deliberate color, reserved for primary CTAs,
+     price emphasis, and focus states. Not used decoratively. */
+  --primary: #c6963b;
+  --primary-foreground: #0e0e0d;
+
+  --secondary: #1f1f1c;
+  --secondary-foreground: #f3f1ea;
+
+  --muted: #1a1a18;
+  --muted-foreground: #a8a6a0;
+
+  /* Subtle hover/highlight surface for ghost buttons, menu items, etc. */
+  --accent: #1f1f1c;
+  --accent-foreground: #f3f1ea;
+
+  --destructive: #e5484d;
+  --destructive-foreground: #f3f1ea;
+
+  --border: #2a2a26;
+  --input: #2a2a26;
+  --ring: #c6963b;
+
+  --sidebar: #171715;
+  --sidebar-foreground: #f3f1ea;
+  --sidebar-primary: #c6963b;
+  --sidebar-primary-foreground: #0e0e0d;
+  --sidebar-accent: #1f1f1c;
+  --sidebar-accent-foreground: #f3f1ea;
+  --sidebar-border: #2a2a26;
+  --sidebar-ring: #c6963b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 0.25rem);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

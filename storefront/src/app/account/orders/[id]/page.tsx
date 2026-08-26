@@ -1,0 +1,65 @@
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { sdk } from "@/lib/medusa"
+import type { StoreOrderLineItem } from "@/lib/medusa"
+import { getAuthHeaders } from "@/lib/data/cookies"
+import { formatPrice } from "@/lib/format"
+
+export default async function AccountOrderPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  const headers = await getAuthHeaders()
+
+  const { order } = await sdk.store.order
+    .retrieve(id, { fields: "*items,*shipping_address" }, headers)
+    .catch(() => ({ order: null }))
+
+  if (!order) {
+    notFound()
+  }
+
+  return (
+    <main className="mx-auto max-w-2xl px-6 py-12">
+      <Link href="/account" className="text-sm text-muted-foreground hover:underline">
+        &larr; Order history
+      </Link>
+      <h1 className="mt-2 font-display text-3xl">Order #{order.display_id}</h1>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Placed on {new Date(order.created_at).toLocaleDateString("en-IN")}
+      </p>
+
+      <div className="mt-8 space-y-4">
+        {order.items?.map((item: StoreOrderLineItem) => (
+          <div key={item.id} className="flex justify-between text-sm">
+            <span>
+              {item.product_title} &times; {item.quantity}
+            </span>
+            <span>{formatPrice(item.total ?? 0)}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 flex justify-between border-t border-border pt-4 font-display text-lg text-primary">
+        <span>Total</span>
+        <span>{formatPrice(order.total ?? 0)}</span>
+      </div>
+
+      {order.shipping_address && (
+        <div className="mt-8 text-sm text-muted-foreground">
+          <p className="text-foreground">Shipping address</p>
+          <p>
+            {order.shipping_address.first_name}{" "}
+            {order.shipping_address.last_name}
+          </p>
+          <p>{order.shipping_address.address_1}</p>
+          <p>
+            {order.shipping_address.city}, {order.shipping_address.postal_code}
+          </p>
+        </div>
+      )}
+    </main>
+  )
+}
