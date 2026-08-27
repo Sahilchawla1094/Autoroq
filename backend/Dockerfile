@@ -13,7 +13,7 @@ WORKDIR /app/apps/backend
 RUN pnpm build
 
 WORKDIR /app/apps/backend/.medusa/server
-RUN pnpm install --prod
+RUN npm install --omit=dev
 
 ENV NODE_ENV=production
 EXPOSE 9000
