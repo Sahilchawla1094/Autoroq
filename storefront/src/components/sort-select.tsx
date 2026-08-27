@@ -15,7 +15,8 @@ export function SortSelect({ defaultValue }: { defaultValue: string }) {
         params.set("sort", e.target.value)
         router.push(`${pathname}?${params.toString()}`)
       }}
-      className="h-10 rounded-md border border-border bg-white px-3 text-sm shadow-sm"
+      aria-label="Sort products"
+      className="h-11 w-full rounded-md border border-border bg-white px-3 text-sm shadow-sm sm:w-auto"
     >
       <option value="featured">Featured</option>
       <option value="price_asc">Price: low to high</option>

@@ -51,11 +51,11 @@ export default async function CheckoutPage() {
 
   return (
     <main className="container-page py-10">
-      <div className="mx-auto max-w-3xl rounded-md bg-secondary px-5 py-6 text-secondary-foreground">
+      <div className="mx-auto max-w-3xl rounded-md bg-secondary px-4 py-6 text-secondary-foreground sm:px-5">
         <p className="text-sm font-semibold uppercase tracking-wide text-accent">
           Secure checkout
         </p>
-        <h1 className="mt-1 font-display text-4xl">Checkout</h1>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl">Checkout</h1>
         <p className="mt-2 text-sm text-white/70">
           Address, shipping, Razorpay payment, and order confirmation.
         </p>
@@ -78,17 +78,43 @@ export default async function CheckoutPage() {
               </p>
             ) : (
               <form action={addressAction} className="space-y-3">
-                <Input name="email" type="email" placeholder="Email" required />
-                <div className="flex gap-3">
-                  <Input name="firstName" placeholder="First name" required />
-                  <Input name="lastName" placeholder="Last name" required />
+                <Input
+                  name="email"
+                  type="email"
+                  placeholder="Email"
+                  aria-label="Email"
+                  required
+                />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Input
+                    name="firstName"
+                    placeholder="First name"
+                    aria-label="First name"
+                    required
+                  />
+                  <Input
+                    name="lastName"
+                    placeholder="Last name"
+                    aria-label="Last name"
+                    required
+                  />
                 </div>
-                <Input name="address1" placeholder="Address" required />
-                <div className="flex gap-3">
-                  <Input name="city" placeholder="City" required />
-                  <Input name="postalCode" placeholder="Postal code" required />
+                <Input
+                  name="address1"
+                  placeholder="Address"
+                  aria-label="Address"
+                  required
+                />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Input name="city" placeholder="City" aria-label="City" required />
+                  <Input
+                    name="postalCode"
+                    placeholder="Postal code"
+                    aria-label="Postal code"
+                    required
+                  />
                 </div>
-                <Input name="phone" placeholder="Phone" required />
+                <Input name="phone" placeholder="Phone" aria-label="Phone" required />
                 <Button type="submit">Save address</Button>
               </form>
             )}
@@ -119,7 +145,7 @@ export default async function CheckoutPage() {
                       <form
                         action={selectAction}
                         key={option.id}
-                        className="flex items-center justify-between rounded-md border border-border bg-muted/40 p-3"
+                        className="grid gap-3 rounded-md border border-border bg-muted/40 p-3 min-[420px]:grid-cols-[1fr_auto] min-[420px]:items-center"
                       >
                         <span className="text-sm">
                           {option.name} — {formatPrice(option.amount ?? 0)}
@@ -176,7 +202,7 @@ export default async function CheckoutPage() {
                   />
                 ) : (
                   <form action={initiatePayment}>
-                    <Button type="submit" size="lg" className="w-full">
+                    <Button type="submit" size="lg" className="h-12 w-full">
                       Continue to payment
                     </Button>
                   </form>

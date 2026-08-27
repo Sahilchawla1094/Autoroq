@@ -125,13 +125,13 @@ export default async function Home() {
             "linear-gradient(90deg, rgba(16,36,62,0.94), rgba(16,36,62,0.68), rgba(16,36,62,0.36)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80')",
         }}
       >
-        <div className="container-page grid min-h-[520px] items-center gap-8 py-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="container-page grid items-center gap-8 py-8 sm:py-10 md:min-h-[520px] lg:grid-cols-[1.05fr_0.95fr]">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-md bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide">
               <Sparkles className="size-3.5 text-accent" />
               Launch sale live
             </p>
-            <h1 className="mt-5 font-display text-5xl leading-tight sm:text-6xl">
+            <h1 className="mt-5 max-w-3xl break-words font-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
               Car and bike accessories, sorted for Indian roads.
             </h1>
             <p className="mt-4 max-w-xl text-base text-white/80">
@@ -141,13 +141,13 @@ export default async function Home() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/search?q=car"
-                className="inline-flex h-11 items-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 min-[420px]:w-auto"
               >
                 Shop accessories
               </Link>
               <Link
                 href="/categories/car-care"
-                className="inline-flex h-11 items-center rounded-md border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/15"
+                className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-white/25 bg-white/10 px-5 text-sm font-semibold text-white hover:bg-white/15 min-[420px]:w-auto"
               >
                 Explore car care
               </Link>
@@ -205,7 +205,7 @@ export default async function Home() {
                 View all <ChevronRight className="size-4" />
               </Link>
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-5 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-4">
               {categoryTiles.map((item) => (
                 <Link
                   key={item.label}
@@ -245,7 +245,7 @@ export default async function Home() {
                 <h2 className="section-title">Browse by brand</h2>
               </div>
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            <div className="mt-5 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
               {collections.slice(0, 10).map((brand: StoreCollection) => (
                 <Link
                   key={brand.id}
@@ -300,7 +300,7 @@ export default async function Home() {
         </section>
 
         <section className="mt-14 rounded-md bg-secondary p-6 text-secondary-foreground sm:p-8">
-          <div className="grid gap-6 md:grid-cols-[1fr_420px] md:items-center">
+          <div className="grid gap-6 md:grid-cols-[1fr_minmax(280px,420px)] md:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wide text-accent">
                 Newsletter
@@ -310,9 +310,10 @@ export default async function Home() {
                 Get practical buying notes for car care, electronics and riding gear.
               </p>
             </div>
-            <form className="flex gap-2">
+            <form className="flex flex-col gap-2 min-[460px]:flex-row">
               <input
                 type="email"
+                aria-label="Email address for newsletter"
                 placeholder="Enter your email address"
                 className="h-11 w-full rounded-md border border-white/20 bg-white px-3 text-sm text-foreground"
               />
@@ -369,7 +370,7 @@ function ProductRail({
           View all <ChevronRight className="size-4" />
         </Link>
       </div>
-      <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="product-grid mt-5">
         {products.map((product: StoreProduct) => (
           <ProductCard key={product.id} product={product} />
         ))}

@@ -125,10 +125,10 @@ export default async function ProductPage({
               {product.collection.title}
             </Link>
           )}
-          <h1 className="mt-2 font-display text-4xl leading-tight">{product.title}</h1>
+          <h1 className="mt-2 break-words font-display text-3xl leading-tight sm:text-4xl">{product.title}</h1>
 
-          <div className="mt-2 flex items-baseline gap-3">
-            <p className="font-display text-3xl text-primary">
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+            <p className="font-display text-2xl text-primary sm:text-3xl">
               {formatPrice(calculatedPrice)}
             </p>
             {hasDiscount && typeof originalPrice === "number" && (
@@ -161,7 +161,7 @@ export default async function ProductPage({
             </Button>
           </form>
 
-          <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs text-muted-foreground">
+          <div className="mt-5 grid grid-cols-1 gap-2 text-center text-xs text-muted-foreground min-[380px]:grid-cols-3">
             <div className="rounded-md bg-muted p-3">Secure payment</div>
             <div className="rounded-md bg-muted p-3">Fitment checked</div>
             <div className="rounded-md bg-muted p-3">India shipping</div>
@@ -178,7 +178,7 @@ export default async function ProductPage({
               <h2 className="font-display text-lg">Specifications</h2>
               <dl className="mt-2 divide-y divide-border text-sm">
                 {metadataEntries.map(([key, value]) => (
-                  <div key={key} className="flex justify-between py-1.5">
+                  <div key={key} className="grid gap-1 py-1.5 min-[420px]:grid-cols-[1fr_auto]">
                     <dt className="text-muted-foreground">{key}</dt>
                     <dd>{String(value)}</dd>
                   </div>
@@ -212,7 +212,7 @@ export default async function ProductPage({
       {related.length > 0 && (
         <section className="mt-16">
           <h2 className="section-title">You may also like</h2>
-          <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:grid-cols-4">
             {related.map((p: StoreProduct) => (
               <ProductCard key={p.id} product={p} />
             ))}

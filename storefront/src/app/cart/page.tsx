@@ -16,7 +16,7 @@ export default async function CartPage() {
         <p className="text-sm font-semibold uppercase tracking-wide text-accent">
           Cart
         </p>
-        <h1 className="mt-1 font-display text-4xl">Your cart</h1>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl">Your cart</h1>
         <p className="mt-2 text-sm text-white/70">
           Review quantities before moving to secure Razorpay checkout.
         </p>
@@ -51,7 +51,7 @@ export default async function CartPage() {
                 key={item.id}
                 className="grid gap-4 rounded-md border border-border bg-white p-4 shadow-sm sm:grid-cols-[88px_1fr_auto]"
               >
-                <div className="relative h-22 w-22 shrink-0 overflow-hidden rounded-md bg-muted">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-md bg-muted">
                   {item.thumbnail && (
                     <Image
                       src={item.thumbnail}
@@ -71,13 +71,13 @@ export default async function CartPage() {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 sm:justify-end">
-                  <form action={updateAction} className="flex items-center gap-2">
+                  <form action={updateAction} className="flex min-w-0 flex-wrap items-center gap-2">
                   <Input
                     type="number"
                     name="quantity"
                     min={1}
                     defaultValue={item.quantity}
-                    className="w-16"
+                    className="w-20"
                   />
                   <Button type="submit" variant="secondary" size="sm">
                     Update

@@ -24,7 +24,7 @@ export function PlpFilters({
           <legend className="font-display text-base">Brand</legend>
           <div className="mt-3 space-y-2">
             {brands.map((brand) => (
-              <label key={brand.id} className="flex items-center gap-2">
+              <label key={brand.id} className="flex min-h-8 items-center gap-2">
                 <input
                   type="checkbox"
                   name="brand"
@@ -45,6 +45,7 @@ export function PlpFilters({
           <input
             type="number"
             name="minPrice"
+            aria-label="Minimum price"
             placeholder="Min"
             defaultValue={minPrice}
             min={0}
@@ -54,6 +55,7 @@ export function PlpFilters({
           <input
             type="number"
             name="maxPrice"
+            aria-label="Maximum price"
             placeholder="Max"
             defaultValue={maxPrice}
             min={0}
@@ -63,7 +65,7 @@ export function PlpFilters({
       </fieldset>
 
       <fieldset className="py-5">
-        <label className="flex items-center gap-2">
+        <label className="flex min-h-8 items-center gap-2">
           <input
             type="checkbox"
             name="inStock"

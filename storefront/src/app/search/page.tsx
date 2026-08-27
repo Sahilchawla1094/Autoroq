@@ -31,7 +31,7 @@ export default async function SearchPage({
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">
           Search
         </p>
-        <h1 className="mt-1 font-display text-4xl">
+        <h1 className="mt-1 break-words font-display text-3xl sm:text-4xl">
           {q ? `Results for "${q}"` : "Search Autoroq"}
         </h1>
       {q && (
@@ -46,7 +46,7 @@ export default async function SearchPage({
           No products matched your search. Try a different term.
         </p>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+        <div className="product-grid mt-8">
           {products.map((product: StoreProduct) => (
             <ProductCard key={product.id} product={product} />
           ))}

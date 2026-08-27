@@ -70,7 +70,7 @@ export default async function BrandPage({
         </p>
         <div className="mt-1 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-4xl">{brand.title}</h1>
+            <h1 className="break-words font-display text-3xl sm:text-4xl">{brand.title}</h1>
             <p className="mt-2 text-sm text-white/70">
               Explore products from {brand.title}, sorted for Indian car and bike owners.
             </p>
@@ -101,7 +101,7 @@ export default async function BrandPage({
               No products matched these filters. Try widening the price range.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:grid-cols-3">
               {sortedProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

@@ -26,7 +26,7 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="container-page grid grid-cols-2 gap-8 border-t border-white/10 py-12 sm:grid-cols-4">
+      <div className="container-page grid grid-cols-1 gap-8 border-t border-white/10 py-10 min-[460px]:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-2xl">Autoroq</p>
           <p className="mt-2 text-sm text-white/70">

@@ -37,7 +37,7 @@ export default async function VehicleResultsPage({
         <p className="text-sm font-semibold uppercase tracking-wide text-accent">
           Vehicle fitment
         </p>
-        <h1 className="mt-1 font-display text-4xl">Parts for your vehicle</h1>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl">Parts for your vehicle</h1>
         <p className="mt-2 text-sm text-white/70">
           {products.length} compatible {products.length === 1 ? "product" : "products"} found.
         </p>
@@ -48,7 +48,7 @@ export default async function VehicleResultsPage({
           No products are currently listed as compatible with this vehicle.
         </p>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+        <div className="product-grid mt-8">
           {products.map((product: StoreProduct) => (
             <ProductCard key={product.id} product={product} />
           ))}

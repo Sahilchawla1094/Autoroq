@@ -20,7 +20,7 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-white/95 shadow-sm backdrop-blur">
       <div className="bg-secondary text-secondary-foreground">
-        <div className="container-page flex items-center justify-between py-2 text-xs">
+        <div className="container-page flex items-center justify-center py-2 text-center text-xs sm:justify-between sm:text-left">
           <p>India-wide delivery on curated car and bike accessories</p>
           <nav className="hidden items-center gap-4 sm:flex">
             <Link href="/account" className="inline-flex items-center gap-1 hover:text-accent">
@@ -39,14 +39,14 @@ export async function Header() {
         </div>
       </div>
 
-      <div className="container-page flex flex-wrap items-center gap-4 py-4">
+      <div className="container-page flex flex-wrap items-center gap-3 py-3 sm:gap-4 sm:py-4">
         <Link href="/" className="flex items-center gap-2">
           <span className="flex size-10 items-center justify-center rounded-md bg-primary font-display text-xl text-primary-foreground">
             A
           </span>
           <span>
-            <span className="block font-display text-2xl leading-none">Autoroq</span>
-            <span className="block text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="block font-display text-xl leading-none sm:text-2xl">Autoroq</span>
+            <span className="hidden text-[11px] uppercase tracking-[0.18em] text-muted-foreground min-[380px]:block">
               Automotive store
             </span>
           </span>
@@ -74,7 +74,7 @@ export async function Header() {
           </Link>
           <Link
             href="/cart"
-            className="inline-flex items-center gap-2 rounded-md bg-secondary px-3 py-2 text-secondary-foreground hover:bg-secondary/90"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md bg-secondary px-3 py-2 text-secondary-foreground hover:bg-secondary/90"
           >
             <ShoppingCart className="size-4" />
             Cart{itemCount > 0 ? ` (${itemCount})` : ""}
@@ -83,7 +83,10 @@ export async function Header() {
       </div>
 
       <div className="border-t border-border bg-muted/70">
-        <nav className="container-page flex flex-wrap items-center gap-x-5 gap-y-2 py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <nav
+          aria-label="Product categories"
+          className="container-page flex items-center gap-5 overflow-x-auto py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+        >
           <Link href="/" className="text-primary hover:text-foreground">
             Categories
           </Link>
@@ -91,7 +94,7 @@ export async function Header() {
             <Link
               key={category.id}
               href={`/categories/${category.handle}`}
-              className="hover:text-foreground"
+              className="shrink-0 hover:text-foreground"
             >
               {category.name}
             </Link>

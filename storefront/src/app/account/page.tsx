@@ -21,13 +21,14 @@ export default async function AccountPage() {
   )
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-12">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-3xl">
+    <main className="container-page py-10">
+      <section className="mx-auto max-w-3xl rounded-md border border-border bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="break-words font-display text-3xl">
           Hello, {customer.first_name}
         </h1>
         <form action={logout}>
-          <Button type="submit" variant="outline" size="sm">
+          <Button type="submit" variant="outline" size="sm" className="w-full sm:w-auto">
             Sign out
           </Button>
         </form>
@@ -45,7 +46,7 @@ export default async function AccountPage() {
               <Link
                 key={order.id}
                 href={`/account/orders/${order.id}`}
-                className="flex items-center justify-between rounded-md border border-border p-3 text-sm hover:border-primary"
+                className="grid gap-2 rounded-md border border-border bg-muted/40 p-4 text-sm hover:border-primary min-[420px]:grid-cols-[1fr_auto] min-[420px]:items-center"
               >
                 <span>Order #{order.display_id}</span>
                 <span className="text-primary">
@@ -55,6 +56,7 @@ export default async function AccountPage() {
             ))}
           </div>
         )}
+      </section>
       </section>
     </main>
   )

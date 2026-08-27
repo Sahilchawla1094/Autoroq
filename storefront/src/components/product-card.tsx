@@ -22,7 +22,7 @@ export function ProductCard({ product }: { product: StoreProduct }) {
   return (
     <Link
       href={`/products/${product.handle}`}
-      className="group block overflow-hidden rounded-md border border-border bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+      className="group block min-w-0 overflow-hidden rounded-md border border-border bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
     >
       <div className="relative aspect-square overflow-hidden bg-muted">
         {product.thumbnail && (
@@ -34,12 +34,12 @@ export function ProductCard({ product }: { product: StoreProduct }) {
           />
         )}
         {outOfStock ? (
-          <Badge className="absolute left-2 top-2 bg-secondary text-secondary-foreground" variant="secondary">
+          <Badge className="absolute left-2 top-2 max-w-[calc(100%-1rem)] bg-secondary text-secondary-foreground" variant="secondary">
             Out of stock
           </Badge>
         ) : (
           hasDiscount && (
-            <Badge className="absolute left-2 top-2 bg-primary text-primary-foreground shadow-sm">
+            <Badge className="absolute left-2 top-2 max-w-[calc(100%-1rem)] bg-primary text-primary-foreground shadow-sm">
               {discountPercent}% off
             </Badge>
           )
@@ -47,14 +47,14 @@ export function ProductCard({ product }: { product: StoreProduct }) {
       </div>
       <div className="p-3">
         {product.collection?.title && (
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="truncate text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             {product.collection.title}
           </p>
         )}
-        <p className="mt-1 min-h-10 text-sm font-medium leading-snug text-foreground">
+        <p className="mt-1 min-h-10 break-words text-sm font-medium leading-snug text-foreground">
           {product.title}
         </p>
-        <div className="mt-2 flex items-baseline gap-2">
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <p className="text-base font-bold text-primary">
             {formatPrice(calculatedPrice)}
           </p>

@@ -23,9 +23,10 @@ export default async function OrderConfirmedPage({
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-12">
-      <p className="text-sm text-primary">Order confirmed</p>
-      <h1 className="mt-2 font-display text-3xl">
+    <main className="container-page py-10">
+      <section className="mx-auto max-w-3xl rounded-md border border-border bg-white p-5 shadow-sm sm:p-6">
+      <p className="text-sm font-semibold uppercase tracking-wide text-primary">Order confirmed</p>
+      <h1 className="mt-2 break-words font-display text-3xl sm:text-4xl">
         Thank you, {order.shipping_address?.first_name}.
       </h1>
       <p className="mt-2 text-muted-foreground">
@@ -34,16 +35,16 @@ export default async function OrderConfirmedPage({
 
       <div className="mt-8 space-y-4">
         {order.items?.map((item: StoreOrderLineItem) => (
-          <div key={item.id} className="flex justify-between text-sm">
-            <span>
+          <div key={item.id} className="grid gap-2 rounded-md bg-muted/50 p-3 text-sm min-[420px]:grid-cols-[1fr_auto]">
+            <span className="break-words">
               {item.product_title} &times; {item.quantity}
             </span>
-            <span>{formatPrice(item.total ?? 0)}</span>
+            <span className="font-semibold">{formatPrice(item.total ?? 0)}</span>
           </div>
         ))}
       </div>
 
-      <div className="mt-6 flex justify-between border-t border-border pt-4 font-display text-lg text-primary">
+      <div className="mt-6 flex justify-between gap-4 border-t border-border pt-4 font-display text-lg text-primary">
         <span>Total</span>
         <span>{formatPrice(order.total ?? 0)}</span>
       </div>
@@ -51,6 +52,7 @@ export default async function OrderConfirmedPage({
       <Link href="/" className="mt-8 inline-block">
         <Button variant="outline">Continue shopping</Button>
       </Link>
+      </section>
     </main>
   )
 }
