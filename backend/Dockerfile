@@ -12,6 +12,9 @@ COPY . .
 WORKDIR /app/apps/backend
 RUN pnpm build
 
+WORKDIR /app/apps/backend/.medusa/server
+RUN pnpm install --prod
+
 ENV NODE_ENV=production
 EXPOSE 9000
 CMD ["pnpm", "start"]
