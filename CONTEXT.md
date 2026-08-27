@@ -2,7 +2,7 @@
 
 **Read this file first.** It exists so any AI assistant (Claude, GPT, Gemini, Cursor, etc.) — or any human — picking up this project can understand the goal, architecture, decisions, and current state without re-deriving them. Keep it updated as the project progresses; treat stale sections here as a bug.
 
-Last updated: 2026-08-27 (Phase 10: backend live on Railway, Vercel storefront deploy in progress — see §7).
+Last updated: 2026-08-27 (Phase 10: both backend + storefront live — Railway + Vercel — see §7).
 
 ---
 
@@ -259,13 +259,12 @@ The original plan was drafted as a 10-phase build. Status as of this writing:
       EXPOSE 9000
       CMD ["pnpm", "start"]
       ```
-  - [~] **Storefront → Vercel — in progress**: account created, GitHub repo imported, Root Directory set to `storefront`. Env vars being set: `NEXT_PUBLIC_MEDUSA_BACKEND_URL=https://autoroq-production.up.railway.app`, `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` (same as local `.env.local`), `NEXT_PUBLIC_RAZORPAY_KEY_ID` (same as local) — all three scoped to **Production + Preview + Development** (Vercel's per-variable environment checkboxes), since there's only one backend (no separate staging Railway instance) and these are test-mode/publishable values anyway, not secrets requiring environment isolation.
+  - [x] **Storefront → Vercel — live** at [autoroq.vercel.app](https://autoroq.vercel.app). Root Directory `storefront`, env vars set as planned, all scoped to Production + Preview + Development. Curl-verified: homepage and PDP both render real backend data (brand strip, "on sale" rail, was/now pricing, stock status, compatible-vehicles section) — confirms the full chain **Vercel storefront → Railway backend → Neon Postgres** is working end-to-end, even though CORS env vars on Railway are still unset (works because this storefront's architecture does almost all data fetching server-side via Server Components/Server Actions, not client-side browser fetches, so browser CORS enforcement mostly doesn't apply here — see next item for why it's still worth fixing).
   - [ ] **Still not done**:
-    1. Finish the Vercel deploy above and confirm the resulting `*.vercel.app` URL loads correctly against the live Railway backend.
-    2. **After Vercel is live**: update the Railway backend's `STORE_CORS`/`ADMIN_CORS`/`AUTH_CORS` env vars to the real Vercel domain (currently blank/unset on Railway — a missing/stale CORS value here will silently block the storefront from reaching the API, the exact class of bug already hit once in Phase 6, see §9 gotchas).
-    3. Register the Razorpay webhook URL (`https://autoroq-production.up.railway.app/hooks/payment/razorpay_razorpay`) in the Razorpay dashboard now that a public HTTPS URL finally exists, and copy the generated secret into Railway's `RAZORPAY_WEBHOOK_SECRET`.
-    4. Create a production admin user via Railway's one-off command/shell feature: `pnpm exec medusa user -e <email> -p <password>` (run from `.medusa/server`, or `apps/backend` — either should work since both resolve to the same database).
-    5. Re-run the "Manual test session" checkout click-through (§ above) against the real deployed URLs once both are live — Phase 9's session never reached a captured payment locally, worth trying again against production.
+    1. Update the Railway backend's `STORE_CORS`/`ADMIN_CORS`/`AUTH_CORS` env vars to `https://autoroq.vercel.app` (currently blank/unset on Railway). Not currently blocking page loads (see above), but any client-side interaction that does hit the API directly from the browser (e.g. the Razorpay flow, or future client-fetch code) would silently fail without this — the exact class of bug already hit once in Phase 6, see §9 gotchas.
+    2. Register the Razorpay webhook URL (`https://autoroq-production.up.railway.app/hooks/payment/razorpay_razorpay`) in the Razorpay dashboard now that a public HTTPS URL finally exists, and copy the generated secret into Railway's `RAZORPAY_WEBHOOK_SECRET`.
+    3. Create a production admin user via Railway's one-off command/shell feature: `pnpm exec medusa user -e <email> -p <password>` (run from `.medusa/server`, or `apps/backend` — either should work since both resolve to the same database).
+    4. Re-run the "Manual test session" checkout click-through (§ above) against the real deployed URLs now that both are live — Phase 9's session never reached a captured payment locally, worth trying again against production.
 - [ ] **Phase 11** — Polish: Core Web Vitals, SEO metadata/structured data, accessibility audit, micro-interaction pass — done against the *deployed* environment, not localhost.
 
 Phases 6 and 7 are independent of each other (both just depend on Phase 5) and can be done in either order. Everything from Phase 8 onward depends on a working payment flow existing first. Phase 9 depends on Phase 6 (vehicle fitment data) and Phase 5 (base commerce pages) but not on Phase 7/8.
