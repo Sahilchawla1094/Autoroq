@@ -15,7 +15,7 @@ export function SortSelect({ defaultValue }: { defaultValue: string }) {
         params.set("sort", e.target.value)
         router.push(`${pathname}?${params.toString()}`)
       }}
-      className="rounded-md border border-border bg-background px-3 py-2 text-sm"
+      className="h-10 rounded-md border border-border bg-white px-3 text-sm shadow-sm"
     >
       <option value="featured">Featured</option>
       <option value="price_asc">Price: low to high</option>

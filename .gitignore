@@ -8,3 +8,6 @@ Thumbs.db
 # Root-level env safety net (per-app .gitignore already covers backend/storefront)
 .env
 .env.local
+
+# Local credential notes
+credentials.md

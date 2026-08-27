@@ -9,6 +9,14 @@ import { addToCart } from "@/lib/data/cart"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ProductCard } from "@/components/product-card"
+import {
+  PRODUCT_CARD_FIELDS,
+  getDiscountPercent,
+  getOriginalPrice,
+  getProductPrice,
+  isProductDiscounted,
+  isProductInStock,
+} from "@/lib/product"
 
 type VehicleModel = {
   id: string
@@ -44,7 +52,7 @@ export default async function ProductPage({
     handle,
     region_id: region.id,
     limit: 1,
-    fields: "*variants.calculated_price,+variants.inventory_quantity,*categories,*collection",
+    fields: PRODUCT_CARD_FIELDS,
   })
   const product = products[0]
 
@@ -53,17 +61,11 @@ export default async function ProductPage({
   }
 
   const variant = product.variants?.[0]
-  const calculatedPrice = variant?.calculated_price?.calculated_amount
-  const originalPrice = variant?.calculated_price?.original_amount
-  const hasDiscount =
-    typeof calculatedPrice === "number" &&
-    typeof originalPrice === "number" &&
-    originalPrice > calculatedPrice
-  const outOfStock =
-    variant?.manage_inventory &&
-    !variant?.allow_backorder &&
-    typeof variant?.inventory_quantity === "number" &&
-    variant.inventory_quantity <= 0
+  const calculatedPrice = getProductPrice(product)
+  const originalPrice = getOriginalPrice(product)
+  const hasDiscount = isProductDiscounted(product)
+  const discountPercent = getDiscountPercent(product)
+  const outOfStock = !isProductInStock(product)
 
   const category = product.categories?.[0]
 
@@ -74,7 +76,7 @@ export default async function ProductPage({
           category_id: [category.id],
           region_id: region.id,
           limit: 5,
-          fields: "*variants.calculated_price,*collection",
+          fields: PRODUCT_CARD_FIELDS,
         })
       : Promise.resolve({ products: [] as StoreProduct[] }),
   ])
@@ -94,13 +96,14 @@ export default async function ProductPage({
   }
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <Link href="/" className="text-sm text-muted-foreground hover:underline">
+    <main className="container-page py-10">
+      <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-primary">
         &larr; Home
       </Link>
 
-      <div className="mt-6 grid grid-cols-1 gap-10 sm:grid-cols-2">
-        <div className="relative aspect-square overflow-hidden rounded-md bg-muted ring-1 ring-border">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_420px]">
+        <div className="rounded-md border border-border bg-white p-4 shadow-sm">
+          <div className="relative aspect-square overflow-hidden rounded-md bg-muted">
           {product.thumbnail && (
             <Image
               src={product.thumbnail}
@@ -110,47 +113,59 @@ export default async function ProductPage({
               priority
             />
           )}
+          </div>
         </div>
 
-        <div>
+        <div className="rounded-md border border-border bg-white p-5 shadow-sm">
           {product.collection?.title && (
             <Link
               href={`/brands/${product.collection.handle}`}
-              className="text-xs uppercase tracking-wide text-muted-foreground hover:text-foreground"
+              className="text-xs font-semibold uppercase tracking-wide text-primary hover:text-primary/80"
             >
               {product.collection.title}
             </Link>
           )}
-          <h1 className="mt-1 font-display text-3xl">{product.title}</h1>
+          <h1 className="mt-2 font-display text-4xl leading-tight">{product.title}</h1>
 
           <div className="mt-2 flex items-baseline gap-3">
-            {typeof calculatedPrice === "number" && (
-              <p className="font-display text-xl text-primary">
-                {formatPrice(calculatedPrice)}
-              </p>
-            )}
-            {hasDiscount && (
+            <p className="font-display text-3xl text-primary">
+              {formatPrice(calculatedPrice)}
+            </p>
+            {hasDiscount && typeof originalPrice === "number" && (
               <p className="text-sm text-muted-foreground line-through">
                 {formatPrice(originalPrice)}
               </p>
             )}
+            {hasDiscount && (
+              <Badge className="bg-accent text-accent-foreground">
+                {discountPercent}% off
+              </Badge>
+            )}
           </div>
 
-          <p className="mt-2">
+          <p className="mt-4">
             {outOfStock ? (
               <Badge variant="secondary">Out of stock</Badge>
             ) : (
-              <span className="text-sm text-muted-foreground">In stock</span>
+              <span className="inline-flex rounded-md bg-green-50 px-2.5 py-1 text-sm font-semibold text-green-700">
+                In stock and ready to dispatch
+              </span>
             )}
           </p>
 
-          <p className="mt-6 text-foreground/80">{product.description}</p>
+          <p className="mt-6 text-sm leading-7 text-muted-foreground">{product.description}</p>
 
           <form action={addAction} className="mt-8">
-            <Button type="submit" size="lg" disabled={!variant?.id || outOfStock}>
+            <Button type="submit" size="lg" disabled={!variant?.id || outOfStock} className="h-12 w-full">
               {outOfStock ? "Out of stock" : "Add to cart"}
             </Button>
           </form>
+
+          <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs text-muted-foreground">
+            <div className="rounded-md bg-muted p-3">Secure payment</div>
+            <div className="rounded-md bg-muted p-3">Fitment checked</div>
+            <div className="rounded-md bg-muted p-3">India shipping</div>
+          </div>
 
           {variant?.sku && (
             <p className="mt-6 text-xs text-muted-foreground">
@@ -159,8 +174,8 @@ export default async function ProductPage({
           )}
 
           {metadataEntries.length > 0 && (
-            <div className="mt-8">
-              <h2 className="font-display text-sm">Specifications</h2>
+            <div className="mt-8 rounded-md border border-border p-4">
+              <h2 className="font-display text-lg">Specifications</h2>
               <dl className="mt-2 divide-y divide-border text-sm">
                 {metadataEntries.map(([key, value]) => (
                   <div key={key} className="flex justify-between py-1.5">
@@ -175,13 +190,16 @@ export default async function ProductPage({
       </div>
 
       {vehicleModels.length > 0 && (
-        <section className="mt-16">
-          <h2 className="font-display text-lg">Compatible vehicles</h2>
+        <section className="mt-12 rounded-md border border-border bg-white p-5 shadow-sm">
+          <h2 className="font-display text-2xl">Compatible vehicles</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Confirmed model links from the Autoroq fitment catalog.
+          </p>
           <ul className="mt-4 flex flex-wrap gap-2 text-sm">
             {vehicleModels.map((v: VehicleModel) => (
               <li
                 key={v.id}
-                className="rounded-full border border-border px-3 py-1.5 text-muted-foreground"
+                className="rounded-full border border-border bg-muted px-3 py-1.5 text-muted-foreground"
               >
                 {v.make.name} {v.name}
                 {v.year_end ? ` (${v.year_start}–${v.year_end})` : ` (${v.year_start}+)`}
@@ -193,8 +211,8 @@ export default async function ProductPage({
 
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="font-display text-lg">You may also like</h2>
-          <div className="mt-4 grid grid-cols-2 gap-6 sm:grid-cols-4">
+          <h2 className="section-title">You may also like</h2>
+          <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {related.map((p: StoreProduct) => (
               <ProductCard key={p.id} product={p} />
             ))}

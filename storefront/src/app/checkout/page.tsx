@@ -50,11 +50,19 @@ export default async function CheckoutPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-12">
-      <h1 className="font-display text-3xl">Checkout</h1>
+    <main className="container-page py-10">
+      <div className="mx-auto max-w-3xl rounded-md bg-secondary px-5 py-6 text-secondary-foreground">
+        <p className="text-sm font-semibold uppercase tracking-wide text-accent">
+          Secure checkout
+        </p>
+        <h1 className="mt-1 font-display text-4xl">Checkout</h1>
+        <p className="mt-2 text-sm text-white/70">
+          Address, shipping, Razorpay payment, and order confirmation.
+        </p>
+      </div>
 
-      <div className="mt-8 space-y-6">
-        <Card>
+      <div className="mx-auto mt-8 max-w-3xl space-y-6">
+        <Card className="rounded-md bg-white">
           <CardHeader>
             <CardTitle className="font-display text-lg">
               1. Shipping address
@@ -88,7 +96,7 @@ export default async function CheckoutPage() {
         </Card>
 
         {hasAddress && (
-          <Card>
+          <Card className="rounded-md bg-white">
             <CardHeader>
               <CardTitle className="font-display text-lg">
                 2. Shipping method
@@ -111,7 +119,7 @@ export default async function CheckoutPage() {
                       <form
                         action={selectAction}
                         key={option.id}
-                        className="flex items-center justify-between rounded-md border border-border p-3"
+                        className="flex items-center justify-between rounded-md border border-border bg-muted/40 p-3"
                       >
                         <span className="text-sm">
                           {option.name} — {formatPrice(option.amount ?? 0)}
@@ -129,7 +137,7 @@ export default async function CheckoutPage() {
         )}
 
         {hasAddress && hasShippingMethod && (
-          <Card>
+          <Card className="rounded-md bg-white">
             <CardHeader>
               <CardTitle className="font-display text-lg">
                 3. Review &amp; pay

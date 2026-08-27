@@ -16,13 +16,13 @@ export function PlpFilters({
   sort: string
 }) {
   return (
-    <form method="GET" className="space-y-6 text-sm">
+    <form method="GET" className="rounded-md border border-border bg-white p-4 text-sm shadow-sm">
       <input type="hidden" name="sort" value={sort} />
 
       {brands.length > 0 && (
-        <fieldset>
-          <legend className="font-medium">Brand</legend>
-          <div className="mt-2 space-y-1.5">
+        <fieldset className="border-b border-border pb-5">
+          <legend className="font-display text-base">Brand</legend>
+          <div className="mt-3 space-y-2">
             {brands.map((brand) => (
               <label key={brand.id} className="flex items-center gap-2">
                 <input
@@ -39,8 +39,8 @@ export function PlpFilters({
         </fieldset>
       )}
 
-      <fieldset>
-        <legend className="font-medium">Price (₹)</legend>
+      <fieldset className="border-b border-border py-5">
+        <legend className="font-display text-base">Price (₹)</legend>
         <div className="mt-2 flex items-center gap-2">
           <input
             type="number"
@@ -48,21 +48,21 @@ export function PlpFilters({
             placeholder="Min"
             defaultValue={minPrice}
             min={0}
-            className="w-full rounded-md border border-border bg-background px-2 py-1.5"
+            className="h-10 w-full rounded-md border border-border bg-background px-2"
           />
-          <span className="text-muted-foreground">&ndash;</span>
+          <span className="text-muted-foreground">to</span>
           <input
             type="number"
             name="maxPrice"
             placeholder="Max"
             defaultValue={maxPrice}
             min={0}
-            className="w-full rounded-md border border-border bg-background px-2 py-1.5"
+            className="h-10 w-full rounded-md border border-border bg-background px-2"
           />
         </div>
       </fieldset>
 
-      <fieldset>
+      <fieldset className="py-5">
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
@@ -77,7 +77,7 @@ export function PlpFilters({
 
       <button
         type="submit"
-        className="w-full rounded-md border border-border py-2 text-sm hover:border-primary"
+        className="w-full rounded-md bg-secondary py-2.5 text-sm font-semibold text-secondary-foreground hover:bg-secondary/90"
       >
         Apply filters
       </button>

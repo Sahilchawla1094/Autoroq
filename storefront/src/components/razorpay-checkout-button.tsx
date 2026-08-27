@@ -11,12 +11,6 @@ type RazorpaySessionData = {
   currency: string
 }
 
-type RazorpaySuccessResponse = {
-  razorpay_payment_id: string
-  razorpay_order_id: string
-  razorpay_signature: string
-}
-
 declare global {
   interface Window {
     Razorpay: new (options: Record<string, unknown>) => {
@@ -73,8 +67,8 @@ export function RazorpayCheckoutButton({
           email: customerEmail,
           contact: customerPhone,
         },
-        theme: { color: "#c6963b" },
-        handler: async (_response: RazorpaySuccessResponse) => {
+        theme: { color: "#e0352f" },
+        handler: async () => {
           // Payment succeeded on Razorpay's side. We don't trust or relay
           // razorpay_payment_id/signature from the client - placeOrder()
           // triggers authorizePayment, which independently re-queries

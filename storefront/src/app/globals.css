@@ -5,49 +5,45 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Autoroq brand theme — a single, deliberately dark, premium theme.
-     Warm near-black charcoal base + one brass/copper accent, used sparingly. */
+  /* Autoroq retail theme: clean marketplace surfaces with automotive accents. */
   --radius: 0.5rem;
 
-  --background: #0e0e0d;
-  --foreground: #f3f1ea;
+  --background: #f5f6f7;
+  --foreground: #15171a;
 
-  --card: #171715;
-  --card-foreground: #f3f1ea;
+  --card: #ffffff;
+  --card-foreground: #15171a;
 
-  --popover: #171715;
-  --popover-foreground: #f3f1ea;
+  --popover: #ffffff;
+  --popover-foreground: #15171a;
 
-  /* Brand accent — the one deliberate color, reserved for primary CTAs,
-     price emphasis, and focus states. Not used decoratively. */
-  --primary: #c6963b;
-  --primary-foreground: #0e0e0d;
+  --primary: #e0352f;
+  --primary-foreground: #ffffff;
 
-  --secondary: #1f1f1c;
-  --secondary-foreground: #f3f1ea;
+  --secondary: #10243e;
+  --secondary-foreground: #ffffff;
 
-  --muted: #1a1a18;
-  --muted-foreground: #a8a6a0;
+  --muted: #eef1f4;
+  --muted-foreground: #626b76;
 
-  /* Subtle hover/highlight surface for ghost buttons, menu items, etc. */
-  --accent: #1f1f1c;
-  --accent-foreground: #f3f1ea;
+  --accent: #fff3d6;
+  --accent-foreground: #15171a;
 
-  --destructive: #e5484d;
-  --destructive-foreground: #f3f1ea;
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
 
-  --border: #2a2a26;
-  --input: #2a2a26;
-  --ring: #c6963b;
+  --border: #d8dde3;
+  --input: #cfd6de;
+  --ring: #e0352f;
 
-  --sidebar: #171715;
-  --sidebar-foreground: #f3f1ea;
-  --sidebar-primary: #c6963b;
-  --sidebar-primary-foreground: #0e0e0d;
-  --sidebar-accent: #1f1f1c;
-  --sidebar-accent-foreground: #f3f1ea;
-  --sidebar-border: #2a2a26;
-  --sidebar-ring: #c6963b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #15171a;
+  --sidebar-primary: #e0352f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f4;
+  --sidebar-accent-foreground: #15171a;
+  --sidebar-border: #d8dde3;
+  --sidebar-ring: #e0352f;
 }
 
 @theme inline {
@@ -99,5 +95,15 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply font-display text-2xl leading-tight text-foreground sm:text-3xl;
   }
 }

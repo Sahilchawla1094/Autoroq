@@ -6,19 +6,9 @@ import { getRegion } from "@/lib/region"
 import { SortSelect } from "@/components/sort-select"
 import { ProductCard } from "@/components/product-card"
 import { PlpFilters } from "@/components/plp-filters"
+import { PRODUCT_CARD_FIELDS, getProductPrice, isProductInStock } from "@/lib/product"
 
 type SortOrder = "price_asc" | "price_desc" | "featured"
-
-function getPrice(product: StoreProduct) {
-  return product.variants?.[0]?.calculated_price?.calculated_amount ?? 0
-}
-
-function isInStock(product: StoreProduct) {
-  const variant = product.variants?.[0]
-  if (!variant) return true
-  if (!variant.manage_inventory || variant.allow_backorder) return true
-  return (variant.inventory_quantity ?? 0) > 0
-}
 
 export default async function BrandPage({
   params,
@@ -51,35 +41,45 @@ export default async function BrandPage({
     collection_id: [brand.id],
     region_id: region.id,
     limit: 50,
-    fields: "*variants.calculated_price,+variants.inventory_quantity,*collection",
+    fields: PRODUCT_CARD_FIELDS,
   })
 
   const filteredProducts = products.filter((product: StoreProduct) => {
-    const price = getPrice(product) / 100
+    const price = getProductPrice(product)
     if (minPrice && price < Number(minPrice)) return false
     if (maxPrice && price > Number(maxPrice)) return false
-    if (inStockOnly && !isInStock(product)) return false
+    if (inStockOnly && !isProductInStock(product)) return false
     return true
   })
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortOrder === "price_asc") return getPrice(a) - getPrice(b)
-    if (sortOrder === "price_desc") return getPrice(b) - getPrice(a)
+    if (sortOrder === "price_asc") return getProductPrice(a) - getProductPrice(b)
+    if (sortOrder === "price_desc") return getProductPrice(b) - getProductPrice(a)
     return 0
   })
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <Link href="/" className="text-sm text-muted-foreground hover:underline">
+    <main className="container-page py-10">
+      <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-primary">
         &larr; Home
       </Link>
 
-      <div className="mt-2 flex items-center justify-between">
-        <h1 className="font-display text-4xl">{brand.title}</h1>
-        <SortSelect defaultValue={sortOrder} />
+      <div className="mt-3 rounded-md bg-secondary px-5 py-6 text-secondary-foreground">
+        <p className="text-sm font-semibold uppercase tracking-wide text-accent">
+          Brand store
+        </p>
+        <div className="mt-1 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h1 className="font-display text-4xl">{brand.title}</h1>
+            <p className="mt-2 text-sm text-white/70">
+              Explore products from {brand.title}, sorted for Indian car and bike owners.
+            </p>
+          </div>
+          <SortSelect defaultValue={sortOrder} />
+        </div>
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[200px_1fr]">
+      <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[240px_1fr]">
         <aside>
           <PlpFilters
             brands={[]}
@@ -92,15 +92,21 @@ export default async function BrandPage({
         </aside>
 
         <div>
-          <p className="text-sm text-muted-foreground">
+          <div className="mb-4 rounded-md border border-border bg-white px-4 py-3 text-sm text-muted-foreground shadow-sm">
             {sortedProducts.length}{" "}
-            {sortedProducts.length === 1 ? "product" : "products"}
-          </p>
-          <div className="mt-4 grid grid-cols-2 gap-6 sm:grid-cols-3">
-            {sortedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+            {sortedProducts.length === 1 ? "product" : "products"} found
           </div>
+          {sortedProducts.length === 0 ? (
+            <div className="rounded-md border border-border bg-white p-8 text-sm text-muted-foreground">
+              No products matched these filters. Try widening the price range.
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {sortedProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </main>
